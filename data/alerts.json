@@ -1,0 +1,70 @@
+[
+  {
+    "id": "A001",
+    "source_type": "synthetic",
+    "rule": "SSH: failed logins followed by a success",
+    "time": "2026-11-03T02:14:41Z",
+    "host": "web-01 (internet-facing web server)",
+    "context": "Password login is enabled on this server. No maintenance was scheduled.",
+    "logs": [
+      "Nov 03 02:11:07 web-01 sshd[4121]: Failed password for invalid user admin from 203.0.113.45 port 51122 ssh2",
+      "Nov 03 02:11:10 web-01 sshd[4123]: Failed password for root from 203.0.113.45 port 51140 ssh2",
+      "Nov 03 02:12:55 web-01 sshd[4188]: Failed password for deploy from 203.0.113.45 port 51602 ssh2",
+      "Nov 03 02:14:38 web-01 sshd[4260]: Failed password for deploy from 203.0.113.45 port 52011 ssh2",
+      "Nov 03 02:14:41 web-01 sshd[4262]: Accepted password for deploy from 203.0.113.45 port 52019 ssh2",
+      "Nov 03 02:15:20 web-01 sudo: deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/sbin/useradd -m -G sudo support2"
+    ]
+  },
+  {
+    "id": "A002",
+    "source_type": "synthetic",
+    "rule": "Windows: multiple failed logons for one account",
+    "time": "2026-11-03T08:58:49Z",
+    "host": "WS-114 (office workstation)",
+    "context": "j.smith is the usual user of WS-114. The account password was changed on 2026-11-02.",
+    "logs": [
+      "2026-11-03T08:58:02Z WS-114 EventID=4625 LogonType=2 TargetUserName=j.smith SubStatus=0xC000006A (wrong password)",
+      "2026-11-03T08:58:15Z WS-114 EventID=4625 LogonType=2 TargetUserName=j.smith SubStatus=0xC000006A (wrong password)",
+      "2026-11-03T08:58:31Z WS-114 EventID=4625 LogonType=2 TargetUserName=j.smith SubStatus=0xC000006A (wrong password)",
+      "2026-11-03T08:58:49Z WS-114 EventID=4624 LogonType=2 TargetUserName=j.smith (logon success)"
+    ]
+  },
+  {
+    "id": "A003",
+    "source_type": "synthetic",
+    "rule": "Web: SQL injection pattern in request",
+    "time": "2026-11-04T13:20:09Z",
+    "host": "shop.example.com (internet-facing web shop)",
+    "context": "No penetration test is scheduled. A normal product page returns about 5200 bytes.",
+    "logs": [
+      "198.51.100.23 - - [04/Nov/2026:13:20:05 +0000] \"GET /product?id=7 HTTP/1.1\" 200 5213 \"-\" \"sqlmap/1.8\"",
+      "198.51.100.23 - - [04/Nov/2026:13:20:06 +0000] \"GET /product?id=7%27 HTTP/1.1\" 403 199 \"-\" \"sqlmap/1.8\"",
+      "198.51.100.23 - - [04/Nov/2026:13:20:07 +0000] \"GET /product?id=7%20AND%201=1 HTTP/1.1\" 403 199 \"-\" \"sqlmap/1.8\"",
+      "198.51.100.23 - - [04/Nov/2026:13:20:09 +0000] \"GET /product?id=7%20UNION%20SELECT%20NULL,NULL-- HTTP/1.1\" 403 199 \"-\" \"sqlmap/1.8\""
+    ]
+  },
+  {
+    "id": "A004",
+    "source_type": "synthetic",
+    "rule": "Windows: PowerShell started with an encoded command",
+    "time": "2026-11-05T03:00:12Z",
+    "host": "WS-087 (office workstation)",
+    "context": "The company manages workstations with Microsoft Configuration Manager, whose agent is CcmExec.exe. Whether this script is an approved job is not recorded.",
+    "logs": [
+      "2026-11-05T03:00:12Z WS-087 EventID=4688 User=SYSTEM ParentProcess=C:\\Windows\\CCM\\CcmExec.exe NewProcess=C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe CommandLine=\"powershell.exe -NoProfile -EncodedCommand RwBlAHQALQBTAGUAcgB2AGkAYwBlACAAfAAgAFcAaABlAHIAZQAtAE8AYgBqAGUAYwB0ACAAewAkAF8ALgBTAHQAYQB0AHUAcwAgAC0AZQBxACAAIgBTAHQAbwBwAHAAZQBkACIAfQAgAHwAIABFAHgAcABvAHIAdAAtAEMAcwB2ACAAQwA6AFwAUAByAG8AZwByAGEAbQBEAGEAdABhAFwASQBuAHYAZQBuAHQAbwByAHkAXABzAGUAcgB2AGkAYwBlAHMALgBjAHMAdgA=\""
+    ]
+  },
+  {
+    "id": "A005",
+    "source_type": "synthetic",
+    "rule": "Cloud sign-in: new country for user",
+    "time": "2026-11-06T19:42:30Z",
+    "host": "Company email (cloud)",
+    "context": "m.garcia normally signs in from Spain. No travel is recorded, but staff do not always report travel.",
+    "logs": [
+      "2026-11-06T16:05:11Z user=m.garcia result=success ip=192.0.2.18 country=ES device=LAPTOP-MG managed=true mfa=satisfied",
+      "2026-11-06T19:42:30Z user=m.garcia result=success ip=198.51.100.77 country=NL device=unknown managed=false mfa=satisfied",
+      "2026-11-06T19:44:02Z user=m.garcia action=read_mail ip=198.51.100.77 items=3"
+    ]
+  }
+]
