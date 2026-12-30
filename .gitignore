@@ -5,3 +5,6 @@ __pycache__/
 
 # Personal notes, not part of the project
 private/
+
+# Downloaded source data: see docs for where to get it
+data/raw/

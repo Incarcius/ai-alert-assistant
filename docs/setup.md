@@ -29,3 +29,12 @@ Terminal 2:
 ## Setup check, 2026-12-30
 Two runs passed the format check. The first took 183.2 s, the second 1.2 s.
 The model ran 100% on the GPU. This says nothing about accuracy on alerts.
+
+## Triage the alerts
+With the server running, in terminal 2:
+
+    ~/venvs/alert-assistant/bin/python scripts/triage.py --runs 3
+    ~/venvs/alert-assistant/bin/python scripts/compare.py
+
+Keep a laptop plugged in. On battery the GPU was limited to 10 W, and speed fell
+from about 36 to 2.5 tokens per second.

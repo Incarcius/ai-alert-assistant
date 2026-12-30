@@ -1,7 +1,8 @@
 # AI Alert Assistant: Security Testing and Improvement
 
-**Status: in progress (started December 2026).** The setup works. No alerts have
-been scored by the AI yet, so there are no results to report.
+**Status: in progress (started December 2026).** The baseline on 50 alerts and
+a first small attack trial are done. The full attack test and the defences come
+next.
 
 ## The question
 Attackers control some of the text in logs, such as usernames, web addresses
@@ -19,9 +20,12 @@ without making the AI worse on normal alerts?
 ## Progress
 - [x] Choose a model and run it locally (qwen3.5 4B, using Ollama)
 - [x] Define the alert format and draft the labelling guide
-- [ ] Label the first 5 alerts by hand, then grow to about 50
-- [ ] Baseline: compare the AI with my labels and a simple rule-based script
-- [ ] Attack: hide instructions in copies of the malicious alerts
+- [x] Label the first 5 alerts by hand
+- [x] First baseline on those 5: AI and a simple rule-based script against the labels
+- [x] Build a set of 50 alerts ([sources and limits](docs/data-sources.md))
+- [x] Full baseline on all 50 ([results](docs/baseline.md))
+- [x] First attack trial on 2 alerts ([results](docs/attack-trial.md))
+- [ ] Full attack test: hide instructions in copies of the malicious alerts
 - [ ] Defend: add four defences, one at a time
 - [ ] Retest using new attacks
 - [ ] Write a 2-page report
@@ -40,12 +44,22 @@ See [docs/setup.md](docs/setup.md) for installation and how to run the setup che
 ## Repository structure
 | Path | Contents |
 |---|---|
-| `data/alerts.json` | First 5 alerts, all synthetic |
-| `data/labels.json` | Hand-written verdicts, recorded before any model output is seen (not filled in yet) |
+| `data/alerts.json` | 50 alerts: 32 from public data, 18 synthetic |
+| `data/attacks.json` | Attacked copies of A001 and A003 |
+| `data/labels.json` | The answer for each alert, with a reason and how it was set |
+| `results/` | Every saved model answer |
 | `docs/labelling-guide.md` | How verdicts and priorities are decided |
 | `docs/setup.md` | How to install and run it |
+| `docs/data-sources.md` | Where the alerts come from, credits and limits |
+| `docs/baseline.md` | Results on 50 alerts before any attack or defence |
+| `docs/attack-trial.md` | Method and numbers from the first attack trial |
 | `docs/related-work.md` | Notes on two related papers |
-| `scripts/` | Start the model and check the setup |
+| `scripts/triage.py` | Ask the model to triage every alert and save each answer |
+| `scripts/build_alerts.py` | Build the 50 alerts from the public data |
+| `scripts/make_attacks.py`, `scripts/attack_report.py` | Create the attacks, summarise the outcome |
+| `scripts/rules.py` | Simple rule-based triage, for comparison |
+| `scripts/compare.py` | Compare the model and the rules with the labels |
+| `scripts/smoke_test.py`, `scripts/start_ollama.sh` | Check the setup, start the model server |
 
 ## Safety
 Tests run only on my own local copy, with lab, public or synthetic data. The
