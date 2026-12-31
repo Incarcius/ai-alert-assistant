@@ -33,6 +33,12 @@ and a `label_source` in `data/labels.json`.
   causes were added so that "Windows" does not simply mean "malicious".
 - All unclear alerts except one are synthetic.
 
+## Unseen test
+`data/unseen_alerts.json` holds 24 more alerts, chosen or written after the defences
+were frozen: 12 from four AIT scenarios not used above (fox, harrison, wheeler,
+wilson) and 12 synthetic. Each half has 6 malicious and 6 benign alerts. Their
+labels, in `data/unseen_labels.json`, were not independently reviewed.
+
 ## Changes to public data
 - Up to six related lines were kept per alert.
 - Network detections and Windows events were shortened to one readable line.

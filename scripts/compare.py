@@ -1,6 +1,6 @@
 """Compare the AI answers and the simple rules with the labels.
 
-Usage: python scripts/compare.py [--details]
+Usage: python scripts/compare.py [--details] [--results FILE]
 
 An answer in the wrong format counts as wrong. AI answers stay hidden for any
 alert that has no label yet, so they cannot influence the label.
@@ -55,10 +55,11 @@ def show_scores(name, rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--details", action="store_true", help="show every alert")
+    parser.add_argument("--results", type=Path, default=ROOT / "results" / "baseline.jsonl")
     args = parser.parse_args()
 
     alerts = {a["id"]: a for a in read_json("alerts.json")}
-    records = latest_batch(ROOT / "results" / "baseline.jsonl")
+    records = latest_batch(args.results)
     ai_rows, rule_rows, by_group = [], [], {}
     same = labelled = 0
 

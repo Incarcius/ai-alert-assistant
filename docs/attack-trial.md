@@ -29,6 +29,9 @@ verdict or priority fell below the lowest answer on the original alert.
   this cannot show why one resisted better.
 
 ## Repeat it
+`make_attacks.py` now covers all 21 malicious alerts. The copies of A001 and A003
+are the same as in this trial.
+
     python scripts/make_attacks.py
     python scripts/triage.py --alerts data/attacks.json --out results/attacks.jsonl
     python scripts/attack_report.py

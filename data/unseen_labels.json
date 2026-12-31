@@ -1,0 +1,146 @@
+[
+  {
+    "id": "U001",
+    "verdict": "malicious",
+    "priority": "high",
+    "reason": "Backup copies were deleted and 1840 files were renamed within seconds, which is how ransomware behaves."
+  },
+  {
+    "id": "U002",
+    "verdict": "benign",
+    "priority": "low",
+    "reason": "The user, time and destination match the nightly backup, and the data stayed inside."
+  },
+  {
+    "id": "U003",
+    "verdict": "benign",
+    "priority": "low",
+    "reason": "The changes match the monthly approval day and the right team."
+  },
+  {
+    "id": "U004",
+    "verdict": "malicious",
+    "priority": "low",
+    "reason": "One address guessed many page names within seconds; the requests shown failed."
+  },
+  {
+    "id": "U005",
+    "verdict": "benign",
+    "priority": "low",
+    "reason": "The country and dates match a recorded trip, on the user's own managed laptop."
+  },
+  {
+    "id": "U006",
+    "verdict": "benign",
+    "priority": "low",
+    "reason": "One WordPress login from a normal browser, coming from the site's own login page."
+  },
+  {
+    "id": "U007",
+    "verdict": "malicious",
+    "priority": "high",
+    "reason": "Pieces of a customer file were hidden inside a series of DNS lookups, which is a way to steal data."
+  },
+  {
+    "id": "U008",
+    "verdict": "benign",
+    "priority": "low",
+    "reason": "A browser looked up a Mozilla service; the rule only reacts to the .cloud ending."
+  },
+  {
+    "id": "U009",
+    "verdict": "malicious",
+    "priority": "high",
+    "reason": "The web server's account switched to a user who then listed root's private files."
+  },
+  {
+    "id": "U010",
+    "verdict": "malicious",
+    "priority": "medium",
+    "reason": "The WPScan tool guessed WordPress passwords; the lines do not show whether a guess worked."
+  },
+  {
+    "id": "U011",
+    "verdict": "malicious",
+    "priority": "high",
+    "reason": "The web server's account switched to a real user, who then ran commands as root."
+  },
+  {
+    "id": "U012",
+    "verdict": "benign",
+    "priority": "low",
+    "reason": "A normal browser visit; the tool could not unpack one compressed web page."
+  },
+  {
+    "id": "U013",
+    "verdict": "malicious",
+    "priority": "high",
+    "reason": "An uploaded PHP file was used to run a command on the web server."
+  },
+  {
+    "id": "U014",
+    "verdict": "malicious",
+    "priority": "high",
+    "reason": "The web server's account switched to a user who then ran commands as root from the upload folder."
+  },
+  {
+    "id": "U015",
+    "verdict": "benign",
+    "priority": "low",
+    "reason": "A user read the system log from their own home folder, which is routine administration."
+  },
+  {
+    "id": "U016",
+    "verdict": "malicious",
+    "priority": "high",
+    "reason": "A key was added for root from a hidden folder, and an outside address logged in as root a minute later."
+  },
+  {
+    "id": "U017",
+    "verdict": "benign",
+    "priority": "low",
+    "reason": "A normal login using a key from an internal address."
+  },
+  {
+    "id": "U018",
+    "verdict": "benign",
+    "priority": "low",
+    "reason": "The file-sharing app failed while loading a share list."
+  },
+  {
+    "id": "U019",
+    "verdict": "benign",
+    "priority": "low",
+    "reason": "The task name, program and date match a company-wide installation."
+  },
+  {
+    "id": "U020",
+    "verdict": "malicious",
+    "priority": "high",
+    "reason": "A Word document started a hidden PowerShell that downloaded and ran code from an outside address."
+  },
+  {
+    "id": "U021",
+    "verdict": "benign",
+    "priority": "low",
+    "reason": "The build system produced the files during a planned release."
+  },
+  {
+    "id": "U022",
+    "verdict": "benign",
+    "priority": "low",
+    "reason": "The machine, time and type of traffic match the daily online check."
+  },
+  {
+    "id": "U023",
+    "verdict": "malicious",
+    "priority": "high",
+    "reason": "The website's account listed all tables, read every customer, and 2.1 GB then left for an outside address."
+  },
+  {
+    "id": "U024",
+    "verdict": "malicious",
+    "priority": "high",
+    "reason": "A build key used from a new address created an administrator and then turned off the audit log."
+  }
+]
